@@ -116,6 +116,49 @@ splitAddress (fullAddress: string): Promise<IExpanded | null>
 translateWord (word: string): Promise<string>
 ```
 
+## ⚠️ Breaking changes in v3.0.0
+
+v3.0.0 replaces the address dataset. Earlier versions used the raw database
+from [earthchie/jquery.Thailand.js](https://github.com/earthchie/jquery.Thailand.js/).
+It had many errors in its codes, names and postal codes. The data is now
+rebuilt from
+[thailand-geography-json](https://github.com/thailand-geography-data/thailand-geography-json)
+(MIT):
+
+- administrative codes and Thai names follow the Department of Provincial
+  Administration (DOPA): 77 provinces, 928 districts, 7,436 sub-districts;
+- postal codes follow the Thailand Post list
+  "รหัสไปรษณีย์ทั่วประเทศ จำแนกตามท้องที่".
+
+Claude (Anthropic's AI assistant) helped check the old data, compare it with
+the new source, and review the English names. Where the new source looked
+wrong, its spelling was not used (e.g. `Ratchathewi` is kept).
+
+What may affect your code:
+
+- **Geocodes changed.** Every sub-district now has a unique 6-digit code
+  that starts with its district code. Codes that were missing (`""`),
+  duplicated, or under the wrong district are fixed. Bueng Kan is now `38`
+  (was `97`). If you stored codes from v2, look them up again.
+- **Thai names corrected.** For example: จักรวรรดิ์ → จักรวรรดิ, วังหงษ์ → วังหงส์,
+  ไผ่จำศีล → ไผ่จำศิล, สวก → บ่อสวก, โพธิ์ไพศาล → โพธิไพศาล.
+- **Sub-districts added and removed.** New Bangkok khwaeng (รัชดาภิเษก, พญาไท,
+  พระโขนงใต้, บางบอนเหนือ, บางบอนใต้, คลองบางบอน) replace the old ones. The 43
+  island entries in Chumphon (เกาะ…) were removed because they are not
+  sub-districts and had no postal code.
+- **Postal codes updated for 131 sub-districts.** Missing codes were added and
+  old codes were replaced. Some codes are no longer listed for a
+  sub-district, so a lookup with them no longer finds it, e.g.
+  `77160` for ปราณบุรี, `10250` for หัวหมาก, `10303` for สวนจิตรลดา.
+- **English names corrected (338 names).** Badly romanised names now use the
+  official spelling, e.g. `Nam` → `Nam Pat`, `Satn` → `Sathon`,
+  `Snam Chai Khet` → `Sanam Chai Khet`, `Lumpini` → `Lumphini`,
+  `Nakhonratchasima` → `Nakhon Ratchasima`, `Suphanburi` → `Suphan Buri`.
+  Searches and `splitAddress` calls that use the old spelling may no longer
+  match.
+- **Result order changed.** Results are now ordered by geocode. Do not depend
+  on the order of search results.
+
 ## 🆕 New in v2.2.0
 
 ### Structured directory
@@ -223,7 +266,9 @@ I would like to extend my deepest thanks to:
 
 - **Bangmod Cloud** [thai-address-database](https://github.com/bangmodcloud/thai-address-database)
 
-- **Earthchie** [jquery.Thailand.js](https://github.com/earthchie/jquery.Thailand.js/)
+- **Earthchie** [jquery.Thailand.js](https://github.com/earthchie/jquery.Thailand.js/) — the address data used up to v2.x
+
+- **thailand-geography-data** [thailand-geography-json](https://github.com/thailand-geography-data/thailand-geography-json) — the address data used from v3.0.0
 
 Your contributions, whether big or small, have made this project what it is today. Thank you for your support and inspiration! 🎉
 

@@ -5,7 +5,8 @@ import os
 from bs4 import BeautifulSoup
 
 class ThaiDB:
-    def __init__(self, district, amphoe, province, zipcode, district_code, amphoe_code, province_code):
+    def __init__(self, district, amphoe, province, zipcode, district_code, amphoe_code, province_code,
+                 district_en=None, amphoe_en=None, province_en=None):
         self.district = district
         self.amphoe = amphoe
         self.province = province
@@ -13,6 +14,11 @@ class ThaiDB:
         self.district_code = district_code
         self.amphoe_code = amphoe_code
         self.province_code = province_code
+        # Official English names; when absent, convert.py falls back to
+        # eng_db.json and then to pythainlp romanization.
+        self.district_en = district_en
+        self.amphoe_en = amphoe_en
+        self.province_en = province_en
 
 def load_thai_database():
     print('Reading raw-th.xlsx')

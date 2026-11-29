@@ -79,11 +79,7 @@ describe('Postal Code Tests', () => {
 
 describe('Sub Districts with Multiple Postal Codes', () => {
     const sub_districts = [
-        'Pran Buri',
-        'Wang Phong',
-        'Nong Ta Taem',
-        'Khao Chao',
-        'Sam Roi Yot',
+        // Thailand Post: Khao Noi (Pran Buri) uses 77160 for Moo 3 only
         'Khao Noi',
     ];
 
@@ -128,12 +124,12 @@ describe('Address Search Functions', () => {
         expect(result.length).toBe(0);
     });
 
-    it('should return 15 results for postal code "27120"', async () => {
+    it('should return 17 results for postal code "27120"', async () => {
         let result = await searchAddressByPostalCode('27120');
-        expect(result.length).toBe(15);
+        expect(result.length).toBe(17);
 
         result = await searchAddressByPostalCode(27120);
-        expect(result.length).toBe(15);
+        expect(result.length).toBe(17);
 
         result = await searchAddressByPostalCode(27120, 5);
         expect(result.length).toBe(5);

@@ -201,8 +201,8 @@ const firstLetterCaseless = (word: string): string =>
  *
  * Only the word that belongs to that component is accepted — "Khet" in front
  * of a Bangkok district, "Amphoe" in front of any other — rather than any
- * prefix word anywhere. Several English names end in a prefix word ("Itan
- * Khet", "Khini Khet", "Snam Chai Khet"), and those must not lose it to the
+ * prefix word anywhere. Several English names end in a prefix word ("Isan
+ * Khet", "Khiri Khet", "Sanam Chai Khet"), and those must not lose it to the
  * component that follows them.
  */
 const englishPrefixFor = (

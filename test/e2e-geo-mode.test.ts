@@ -76,12 +76,10 @@ describe('geo mode', () => {
         }
     });
 
-    it('CHARACTERISATION: ~15% of sub-district codes have a wrong district prefix (upstream geo.json data)', async () => {
-        // NOT a bug in preprocess() — the walk consumes migrate/output/geo.json
-        // exactly (0 leftover entries). The upstream geocode table itself
-        // assigns ~1.1k tambon codes a district prefix that disagrees with the
-        // tambon's district. A real fix means regenerating geo.json from an
-        // authoritative source. Pinned so that regen shows up as a diff here.
+    it('nests every geocode under its parent (province > district > sub-district)', async () => {
+        // geo.json is generated from the DOPA geocode table, so every
+        // 6-digit sub-district code must start with its 4-digit district code
+        // and every district code with its 2-digit province code.
         await setGeoMode(true);
         const db = getDatabase();
         const withBoth = db.filter(
@@ -91,19 +89,15 @@ describe('geo mode', () => {
                 r.district_code &&
                 r.district_code.length === 4,
         );
-        const consistentPrefix = withBoth.filter((r) =>
-            r.sub_district_code!.startsWith(r.district_code!),
-        );
-        // every district code still nests correctly under its province code
-        expect(
-            withBoth.every((r) =>
-                r.district_code!.startsWith(r.province_code!),
-            ),
-        ).toBe(true);
-        // but the sub-district <- district link is only ~85%
-        const ratio = consistentPrefix.length / withBoth.length;
-        expect(ratio).toBeGreaterThan(0.82);
-        expect(ratio).toBeLessThan(0.9);
+        expect(withBoth.length).toBe(db.length);
+        for (const row of withBoth) {
+            expect(row.district_code!.startsWith(row.province_code!)).toBe(
+                true,
+            );
+            expect(row.sub_district_code!.startsWith(row.district_code!)).toBe(
+                true,
+            );
+        }
     });
 
     it('exposes the codes through search results too', async () => {

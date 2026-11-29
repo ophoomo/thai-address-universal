@@ -52,10 +52,10 @@ describe('English dataset', () => {
 
     it('splits a romanised address (and disambiguates the sub-district)', async () => {
         const result = await splitAddress(
-            '1 Rama I Rd Lumpini Pathum Wan Bangkok 10330',
+            '1 Rama I Rd Lumphini Pathum Wan Bangkok 10330',
         );
         expect(result).toMatchObject({
-            sub_district: 'Lumpini',
+            sub_district: 'Lumphini',
             district: 'Pathum Wan',
             province: 'Bangkok',
             postal_code: '10330',

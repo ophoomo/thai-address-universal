@@ -120,19 +120,19 @@ describe('issue #50 — English administrative words', () => {
     // only the district word in Bangkok, so it must survive elsewhere.
     it.each([
         [
-            '99/9 Itan Khet Chaloem Phra Kiat Buri Ram 31110',
-            'Itan Khet',
+            '99/9 Isan Khet Chaloem Phra Kiat Buri Ram 31110',
+            'Isan Khet',
             'Chaloem Phra Kiat',
         ],
         [
-            '99/9 Tambon Itan Khet Amphoe Chaloem Phra Kiat Changwat Buri Ram 31110',
-            'Itan Khet',
+            '99/9 Tambon Isan Khet Amphoe Chaloem Phra Kiat Changwat Buri Ram 31110',
+            'Isan Khet',
             'Chaloem Phra Kiat',
         ],
         [
-            '99/9 Tambon Tha Kradan Amphoe Snam Chai Khet Changwat Chachoengsao 24160',
+            '99/9 Tambon Tha Kradan Amphoe Sanam Chai Khet Changwat Chachoengsao 24160',
             'Tha Kradan',
-            'Snam Chai Khet',
+            'Sanam Chai Khet',
         ],
     ])(
         'keeps "Khet" inside a name: %s',
@@ -172,12 +172,12 @@ describe('issue #50 — splitAddress result feeds formatAddress / validateAddres
 
     it('formats an English splitAddress result without Thai words', async () => {
         await setEngMode(true);
-        const text = '99/9 Tha Kradan Snam Chai Khet Chachoengsao 24160';
+        const text = '99/9 Tha Kradan Sanam Chai Khet Chachoengsao 24160';
         const parsed = await splitAddress(text);
         expect(parsed).not.toBeNull();
         expect(formatAddress(parsed ?? {})).toBe(text);
         expect(formatAddress(parsed ?? {}, { prefix: true })).toBe(
-            '99/9 Tambon Tha Kradan Amphoe Snam Chai Khet Changwat Chachoengsao 24160',
+            '99/9 Tambon Tha Kradan Amphoe Sanam Chai Khet Changwat Chachoengsao 24160',
         );
     });
 

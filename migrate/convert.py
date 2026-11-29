@@ -78,7 +78,7 @@ def migration(thai_db: List[ThaiDB]) -> List[Province]:
             province = Province(
                 province_id=db.province_code,
                 province_thai_name=db.province,
-                province_eng_name=text_thai_to_eng(db.province)
+                province_eng_name=db.province_en or text_thai_to_eng(db.province)
             )
             provinces[province_name] = province
 
@@ -91,7 +91,7 @@ def migration(thai_db: List[ThaiDB]) -> List[Province]:
         sub_district = SubDistrict(
             subdistrict_id=db.district_code,
             subdistrict_thai_name=db.district,
-            subdistrict_eng_name=text_thai_to_eng(db.district),
+            subdistrict_eng_name=db.district_en or text_thai_to_eng(db.district),
             zip_code=db.zipcode
         )
 
@@ -99,7 +99,7 @@ def migration(thai_db: List[ThaiDB]) -> List[Province]:
             district = District(
                 district_id=db.amphoe_code,
                 district_thai_name=db.amphoe,
-                district_eng_name=text_thai_to_eng(db.amphoe)
+                district_eng_name=db.amphoe_en or text_thai_to_eng(db.amphoe)
             )
             province.districts.append(district)
 

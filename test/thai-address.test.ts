@@ -79,12 +79,9 @@ describe('Postal Code Tests', () => {
 
 describe('Sub Districts with Multiple Postal Codes', () => {
     const sub_districts = [
-        'ปราณบุรี',
-        'วังก์พง',
-        'หนองตาแต้ม',
-        'เขาจ้าว',
-        'สามร้อยยอด',
+        // Thailand Post: เขาน้อย uses 77160 for หมู่ 3 only, อ่าวน้อย has 77000 + 77210
         'เขาน้อย',
+        'อ่าวน้อย',
     ];
 
     sub_districts.forEach((sub_district) => {
@@ -132,12 +129,12 @@ describe('Address Search Functions', () => {
         expect(result.length).toBe(0);
     });
 
-    it('should return 15 results for postal code "27120"', async () => {
+    it('should return 17 results for postal code "27120"', async () => {
         let result = searchAddressByPostalCode('27120');
-        expect((await result).length).toBe(15);
+        expect((await result).length).toBe(17);
 
         result = searchAddressByPostalCode(27120);
-        expect((await result).length).toBe(15);
+        expect((await result).length).toBe(17);
 
         result = searchAddressByPostalCode(27120, 5);
         expect((await result).length).toBe(5);
